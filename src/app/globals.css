@@ -1,53 +1,208 @@
+/* ─── Google Fonts ─────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* ─── DARK THEME (default) ─────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 222 47% 4%;
-    --foreground: 213 31% 91%;
-    --card: 222 47% 6%;
-    --card-foreground: 213 31% 91%;
-    --popover: 222 47% 6%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 160 84% 39%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 222 47% 10%;
-    --secondary-foreground: 213 31% 91%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215 20% 45%;
-    --accent: 222 47% 12%;
-    --accent-foreground: 213 31% 91%;
-    --destructive: 0 63% 55%;
-    --destructive-foreground: 213 31% 91%;
-    --border: 216 34% 12%;
-    --input: 216 34% 12%;
-    --ring: 160 84% 39%;
-    --radius: 0.5rem;
-    --emerald: 160 84% 39%;
+    /* Backgrounds */
+    --background: 82 18% 6%; /* near-black with olive tint   */
+    --foreground: 78 20% 98%; /* brighter off-white           */
+
+    --card: 82 14% 10%; /* slightly raised surface      */
+    --card-foreground: 78 20% 98%;
+
+    --popover: 82 14% 10%;
+    --popover-foreground: 78 20% 98%;
+
+    /* Military green primary palette */
+    --primary: 82 42% 44%; /* olive / military green       */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 82 12% 15%;
+    --secondary-foreground: 78 20% 98%;
+
+    --muted: 82 10% 14%;
+    --muted-foreground: 82 12% 75%;
+
+    --accent: 82 20% 18%;
+    --accent-foreground: 78 20% 98%;
+
+    /* Status */
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 90% 52%;
+    --success: 82 42% 44%; /* reuse primary for success    */
+
+    /* Chrome */
+    --border: 82 14% 17%;
+    --input: 82 14% 17%;
+    --ring: 82 42% 44%;
+    --radius: 0.625rem;
   }
 }
 
+/* ─── LIGHT THEME ──────────────────────────────────────────────────── */
+@layer base {
+  :root.light,
+  .light {
+    --background: 60 25% 97%; /* warm parchment/cream         */
+    --foreground: 82 35% 12%; /* dark olive text              */
+
+    --card: 0 0% 100%;
+    --card-foreground: 82 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 82 35% 12%;
+
+    /* Military green holds up on light equally well */
+    --primary: 82 45% 28%; /* deeper olive for contrast    */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 78 20% 90%;
+    --secondary-foreground: 82 35% 18%;
+
+    --muted: 78 18% 92%;
+    --muted-foreground: 82 15% 44%;
+
+    --accent: 78 25% 88%;
+    --accent-foreground: 82 35% 18%;
+
+    --destructive: 0 68% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 88% 44%;
+    --success: 82 45% 28%;
+
+    --border: 82 18% 82%;
+    --input: 82 18% 82%;
+    --ring: 82 45% 28%;
+    --radius: 0.625rem;
+  }
+}
+
+/* ─── BASE RESETS & TYPOGRAPHY ─────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family:
+      "Nunito", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem; /* 16px */
+    line-height: 1.6;
     font-feature-settings:
       "rlig" 1,
-      "calt" 1;
+      "calt" 1,
+      "cv02" 1,
+      "cv03" 1,
+      "cv04" 1;
   }
+
+  /* Headings */
+  h1 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-xl  font-semibold tracking-tight;
+  }
+  h3 {
+    @apply text-lg  font-semibold;
+  }
+  h4 {
+    @apply text-base font-semibold;
+  }
+
+  /* Monospace */
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family:
+      "JetBrains Mono", var(--font-geist-mono), ui-monospace, monospace;
+  }
+
+  /* Smooth transitions on theme switch */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ─── SCROLLBAR ────────────────────────────────────────────────────── */
+@layer base {
   ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
   }
   ::-webkit-scrollbar-track {
     @apply bg-transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-slate-700 rounded-full;
+    background-color: hsl(var(--primary) / 0.35);
+    border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-slate-600;
+    background-color: hsl(var(--primary) / 0.65);
+  }
+}
+
+/* ─── UTILITY CLASSES ──────────────────────────────────────────────── */
+@layer utilities {
+  /* Glass card */
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* Primary glow effect */
+  .glow-primary {
+    box-shadow: 0 0 16px -4px hsl(var(--primary) / 0.45);
+  }
+
+  /* Subtle gradient text */
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)),
+      hsl(var(--primary) / 0.65)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Military green dot pulse */
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+  }
+
+  /* Mesh gradient background for page hero areas */
+  .bg-mesh {
+    background-image:
+      radial-gradient(
+        at 20% 30%,
+        hsl(var(--primary) / 0.08) 0,
+        transparent 55%
+      ),
+      radial-gradient(at 80% 70%, hsl(var(--primary) / 0.05) 0, transparent 50%);
   }
 }
